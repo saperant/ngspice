@@ -304,8 +304,12 @@ int HFETAload(GENmodel *inModel, CKTcircuit *ckt)
                   &cgd,&gmg,&gmd,&cgs,&ggs);
             cg = cgs+cgd;
             if(inverse) {
+              /* the current of the exchanged device is -f(v_GD, -v_DS):
+                 its derivatives by v_GS and v_DS */
               cdrain = -cdrain;
               vds = -vds;
+              gds = gds + gm;
+              gm = -gm;
               temp = capgs;
               capgs = capgd;
               capgd = temp;
