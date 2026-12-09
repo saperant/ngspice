@@ -88,9 +88,9 @@ void INP2Z(CKTcircuit *ckt, INPtables * tab, struct card *current)
     IFC(bindNode, (ckt, fast, 2, node2));
     IFC(bindNode, (ckt, fast, 3, node3));
     PARSECALL((&line, ckt, type, fast, &leadval, &waslead, tab));
-  /* use type - not thismodel->INPmodType as it might not exist! */
-    /* FIXME: Why do we need checking for type here? */
-    if ( (waslead) && ( type /*thismodel->INPmodType*/ != INPtypelook("MES") ) ) {
+    /* the unlabeled number is the area: MES has one, MESA, HFET1 and HFET2
+       have none, and INPpName refuses it for them */
+    if (waslead) {
 	ptemp.rValue = leadval;
 	GCA(INPpName, ("area", &ptemp, ckt, type, fast));
     }
