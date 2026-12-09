@@ -295,11 +295,12 @@ int HFETAload(GENmodel *inModel, CKTcircuit *ckt)
               ggd += GGRWL*earg*(1-arg);  
             } else
               ggd = 0;
+            inverse = FALSE;
             if(vds < 0) {
               vds = -vds;
               inverse = TRUE;
             }
-            hfeta(model,here,ckt,vds>0?vgs:vgd,vds,&cdrain,&gm,&gds,&capgs,&capgd,
+            hfeta(model,here,ckt,inverse?vgd:vgs,vds,&cdrain,&gm,&gds,&capgs,&capgd,
                   &cgd,&gmg,&gmd,&cgs,&ggs);
             cg = cgs+cgd;
             if(inverse) {
