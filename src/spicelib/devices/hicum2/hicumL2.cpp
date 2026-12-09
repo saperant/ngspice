@@ -1787,14 +1787,7 @@ HICUMload(GENmodel *inModel, CKTcircuit *ckt)
             /*
              *   determine dc current and derivatives
              */
-            Vbiei = model->HICUMtype*Vbiei;
-            Vbici = model->HICUMtype*Vbici;
             Vciei = (Vbiei-Vbici);
-            Vbpei = model->HICUMtype*Vbpei;
-            Vbpci = model->HICUMtype*Vbpci;
-            Vbci  = model->HICUMtype*Vbci;
-            Vsici = model->HICUMtype*Vsici;
-            Vsc   = model->HICUMtype*Vsc;
 
             // Thermal update
             if (model->HICUMselfheat) {
@@ -2272,59 +2265,59 @@ HICUMload(GENmodel *inModel, CKTcircuit *ckt)
                 Irth_Vrth   = 0.0;
             }
  
-            Ibpei        = model->HICUMtype*ibep;
-            Ibpei       += model->HICUMtype*irep;
-            Ibpei_Vbpei  = model->HICUMtype*ibep_Vbpei;
-            Ibpei_Vbpei += model->HICUMtype*irep_Vbpei;
-            Ibpei_Vrth   = model->HICUMtype*ibep_dT;
-            Ibpei_Vrth  += model->HICUMtype*irep_dT;
+            Ibpei        = ibep;
+            Ibpei       += irep;
+            Ibpei_Vbpei  = ibep_Vbpei;
+            Ibpei_Vbpei += irep_Vbpei;
+            Ibpei_Vrth   = ibep_dT;
+            Ibpei_Vrth  += irep_dT;
 
-            Ibiei        = model->HICUMtype*ibei;
+            Ibiei        = ibei;
             *(ckt->CKTstate0 + here->HICUMibiei)       = Ibiei;
             *(ckt->CKTstate0 + here->HICUMibpei)       = Ibpei;
-            Ibiei_Vbiei  = model->HICUMtype*ibei_Vbiei;
-            Ibiei_Vrth   = model->HICUMtype*ibei_dT;
-            Ibiei       += model->HICUMtype*irei;
-            Ibiei_Vbiei += model->HICUMtype*irei_Vbiei;
-            Ibiei_Vrth  += model->HICUMtype*irei_dT;
-            Ibiei       += model->HICUMtype*ibh_rec;
-            Ibiei_Vbiei += model->HICUMtype*ibh_rec_Vbiei;
-            Ibiei_Vrth  += model->HICUMtype*ibh_rec_dT;
-            Ibiei_Vbici  = model->HICUMtype*ibh_rec_Vbici;
+            Ibiei_Vbiei  = ibei_Vbiei;
+            Ibiei_Vrth   = ibei_dT;
+            Ibiei       += irei;
+            Ibiei_Vbiei += irei_Vbiei;
+            Ibiei_Vrth  += irei_dT;
+            Ibiei       += ibh_rec;
+            Ibiei_Vbiei += ibh_rec_Vbiei;
+            Ibiei_Vrth  += ibh_rec_dT;
+            Ibiei_Vbici  = ibh_rec_Vbici;
 
             if (model->HICUMtunode==1.0) {
-                Ibpei       += -model->HICUMtype*ibet;
-                Ibpei_Vbpei += -model->HICUMtype*ibet_Vbpei;
-                Ibpei_Vrth  += -model->HICUMtype*ibet_dT;
+                Ibpei       += -ibet;
+                Ibpei_Vbpei += -ibet_Vbpei;
+                Ibpei_Vrth  += -ibet_dT;
             } else {
-                Ibiei       += -model->HICUMtype*ibet;
-                Ibiei_Vbiei += -model->HICUMtype*ibet_Vbiei;
-                Ibiei_Vrth  += -model->HICUMtype*ibet_dT;
+                Ibiei       += -ibet;
+                Ibiei_Vbiei += -ibet_Vbiei;
+                Ibiei_Vrth  += -ibet_dT;
             }
 
-            Ibpsi       = model->HICUMtype*HSI_Tsu;
-            Ibpsi_Vbpci = model->HICUMtype*HSI_Tsu_Vbpci;
-            Ibpsi_Vsici = model->HICUMtype*HSI_Tsu_Vsici;
-            Ibpsi_Vrth  = model->HICUMtype*HSI_Tsu_dT;
+            Ibpsi       = HSI_Tsu;
+            Ibpsi_Vbpci = HSI_Tsu_Vbpci;
+            Ibpsi_Vsici = HSI_Tsu_Vsici;
+            Ibpsi_Vrth  = HSI_Tsu_dT;
 
-            Ibpci       = model->HICUMtype*ijbcx;
-            Ibpci_Vbpci = model->HICUMtype*ijbcx_Vbpci;
-            Ibpci_Vrth  = model->HICUMtype*ijbcx_dT;
+            Ibpci       = ijbcx;
+            Ibpci_Vbpci = ijbcx_Vbpci;
+            Ibpci_Vrth  = ijbcx_dT;
 
-            Ibici       = model->HICUMtype*(ibci       - iavl);
-            Ibici_Vbici = model->HICUMtype*(ibci_Vbici - iavl_Vbici); 
-            Ibici_Vbiei = model->HICUMtype*(           - iavl_Vbiei); 
-            Ibici_Vrth  = model->HICUMtype*(ibci_dT    - iavl_dT);
+            Ibici       = (ibci       - iavl);
+            Ibici_Vbici = (ibci_Vbici - iavl_Vbici); 
+            Ibici_Vbiei = (           - iavl_Vbiei); 
+            Ibici_Vrth  = (ibci_dT    - iavl_dT);
 
-            Isici       = model->HICUMtype*ijsc;
-            Isici_Vsici = model->HICUMtype*ijsc_Vsici;
-            Isici_Vrth  = model->HICUMtype*ijsc_Vrth;
+            Isici       = ijsc;
+            Isici_Vsici = ijsc_Vsici;
+            Isici_Vrth  = ijsc_Vrth;
 
-            Iciei       =  model->HICUMtype*(Itxf       - itr);
-            Iciei_Vbiei =  model->HICUMtype*(Itxf_Vbiei - itr_Vbiei);
-            Iciei_Vbici =  model->HICUMtype*(Itxf_Vbici - itr_Vbici);
-            Iciei_Vrth  =  model->HICUMtype*(Itxf_dT    - itr_dT);
-            Iciei_Vxf2  =  model->HICUMtype*Itxf_Vxf2;
+            Iciei       =  (Itxf       - itr);
+            Iciei_Vbiei =  (Itxf_Vbiei - itr_Vbiei);
+            Iciei_Vbici =  (Itxf_Vbici - itr_Vbici);
+            Iciei_Vrth  =  (Itxf_dT    - itr_dT);
+            Iciei_Vxf2  =  Itxf_Vxf2;
 
             if (rbi > 0.0) {
                 Ibpbi         = Vbpbi / rbi;
