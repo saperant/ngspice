@@ -1092,8 +1092,9 @@ load:
             *(here->VBICbaseCollPtr) += -gqbco;
             *(here->VBICcollBasePtr) += -gqbco;
 
-            *(ckt->CKTrhs + here->VBICbaseBINode) += -cbcx;
-            *(ckt->CKTrhs + here->VBICcollCXNode) +=  cbcx;
+            rhs_current = model->VBICtype * (cbcx - Vbcx * gbcx);
+            *(ckt->CKTrhs + here->VBICbaseBINode) += -rhs_current;
+            *(ckt->CKTrhs + here->VBICcollCXNode) +=  rhs_current;
             *(here->VBICbaseBIBaseBIPtr) +=  gbcx;
             *(here->VBICcollCXCollCXPtr) +=  gbcx;
             *(here->VBICbaseBICollCXPtr) += -gbcx;
