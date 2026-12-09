@@ -831,7 +831,8 @@ HICUMunsetup(
             here->HICUMsubsSINode = 0;
 
             if (model->HICUMselfheat) {
-                if (here->HICUMtempNode > 6) { // it is an internal node
+                if (ckt->prev_CKTlastNode->number &&
+                    here->HICUMtempNode > ckt->prev_CKTlastNode->number) { // made by HICUMsetup
                      CKTdltNNum(ckt, here->HICUMtempNode);
                      here->HICUMtempNode = 0;
                 }
