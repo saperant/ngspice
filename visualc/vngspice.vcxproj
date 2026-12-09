@@ -2521,6 +2521,7 @@
     <ClCompile Include="..\src\spicelib\devices\mos3\mos3temp.c" />
     <ClCompile Include="..\src\spicelib\devices\mos3\mos3trun.c" />
     <ClCompile Include="..\src\spicelib\devices\mos6\mos6.c" />
+    <ClCompile Include="..\src\spicelib\devices\mos6\mos6acld.c" />
     <ClCompile Include="..\src\spicelib\devices\mos6\mos6ask.c" />
     <ClCompile Include="..\src\spicelib\devices\mos6\mos6bindCSC.c" />
     <ClCompile Include="..\src\spicelib\devices\mos6\mos6conv.c" />
