@@ -414,6 +414,10 @@ B2load(GENmodel *inModel, CKTcircuit *ckt)
                 B2evaluate(-vds,vbd,vgd,here,model,&gm,&gds,&gmbs,&qgate,
                     &qbulk,&qsrc,&cggb,&cgsb,&cgdb,&cbgb,&cbsb,&cbdb,&csgb,
                     &cssb,&csdb,&cdrain,&von,&vdsat,ckt);
+                /* the drain's row, from charge conservation */
+                cdgb = -(cggb + cbgb + csgb);
+                cddb = -(cgdb + cbdb + csdb);
+                cdsb = -(cgsb + cbsb + cssb);
             }
           
             here->B2von = model->B2type * von;
