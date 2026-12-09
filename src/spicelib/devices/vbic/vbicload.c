@@ -123,7 +123,7 @@ VBICload(GENmodel *inModel, CKTcircuit *ckt)
             cqbeo = 0.0;
             gqbco = 0.0;
             cqbco = 0.0;
-            Icth = 0.0, Icth_Vrth = 0.0;
+            Vrth = 0.0, Icth = 0.0, Icth_Vrth = 0.0;
             /*
              *   model parameters
              */
