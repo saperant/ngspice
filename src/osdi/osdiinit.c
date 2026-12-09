@@ -121,8 +121,14 @@ extern SPICEdev *osdi_create_spicedev(const OsdiRegistryEntry *entry) {
     *num_instance_para_names += 1;
   }
 
+  /* write_param_info adds "m" only as the alias of $mfactor */
   if (!entry->has_m) {
-    *num_instance_para_names += 1;
+    for (uint32_t i = 0; i < descr->num_instance_params; i++) {
+      if (!strcmp(descr->param_opvar[i].name[0], "$mfactor")) {
+        *num_instance_para_names += 1;
+        break;
+      }
+    }
   }
 
   IFparm *instance_para_names = TMALLOC(IFparm, *num_instance_para_names);
