@@ -176,7 +176,7 @@ BJTtemp(GENmodel *inModel, CKTcircuit *ckt)
                     factor = exp(factlog / model->BJTemissionCoeffR);
                     here->BJTBCtSatCur = model->BJTBCsatCur * factor;
                 } else {
-                    here->BJTBCtSatCur = here->BJTtSatCur;
+                    here->BJTBCtSatCur = here->BJTtSatCur / here->BJTarea;
                 }
                 if (model->BJTsubSatCurGiven)
                     here->BJTtSubSatCur = model->BJTsubSatCur * factor;
@@ -190,7 +190,7 @@ BJTtemp(GENmodel *inModel, CKTcircuit *ckt)
                 if ((model->BJTBEsatCurGiven) && (model->BJTBCsatCurGiven)) {
                     here->BJTBCtSatCur = pow(model->BJTBCsatCur,(1+model->BJTtis1*dt+model->BJTtis2*dt*dt));
                 } else {
-                    here->BJTBCtSatCur = here->BJTtSatCur;
+                    here->BJTBCtSatCur = here->BJTtSatCur / here->BJTarea;
                 }
                 if (model->BJTsubSatCurGiven)
                     here->BJTtSubSatCur = pow(model->BJTsubSatCur,(1+model->BJTtiss1*dt+model->BJTtiss2*dt*dt));
