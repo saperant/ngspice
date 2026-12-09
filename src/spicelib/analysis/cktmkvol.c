@@ -33,6 +33,14 @@ CKTmkVolt(CKTcircuit *ckt, CKTnode **node, IFuid basename, char *suffix)
         if(node) *node = checknode;
         return(error);
     }
+    if (checknode != mynode) {
+        /* the name is a node of the circuit already: refuse to share it */
+        FREE(mynode);
+        errRtn = NULL;
+        errMsg = tprintf("%s: its internal node %s is already a node of the circuit",
+                         (char *) basename, (char *) uid);
+        return(E_EXISTS_BAD);
+    }
     mynode->name = uid;
     mynode->type = SP_VOLTAGE;
     if(node) *node = mynode;
