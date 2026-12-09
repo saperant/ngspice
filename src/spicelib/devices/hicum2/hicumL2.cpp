@@ -2972,8 +2972,8 @@ load:
             *(here->HICUMbaseBICollCIPtr)          += -Ibiei_Vbici;
             *(here->HICUMemitEIBaseBIPtr)          += -Ibiei_Vbici;
             if (model->HICUMnqs) {
-                *(here->HICUMbaseBIXfPtr)          +=  Ibiei_Vxf;
-                *(here->HICUMemitEIXfPtr)          += -Ibiei_Vxf;
+                *(here->HICUMbaseBIXfPtr)          +=  model->HICUMtype*Ibiei_Vxf;
+                *(here->HICUMemitEIXfPtr)          += -model->HICUMtype*Ibiei_Vxf;
             }
 
 //          Branch: bpei, Stamp element: Ibpei = Ibep + Irep ( was Ijbep )
@@ -3017,8 +3017,8 @@ load:
             *(here->HICUMemitEIBaseBIPtr)          += -Iciei_Vbici;
             if (model->HICUMnqs) {
                 // with respect to Vxf2
-                *(here->HICUMcollCIXf2Ptr)         +=  Iciei_Vxf2;
-                *(here->HICUMemitEIXf2Ptr)         += -Iciei_Vxf2;
+                *(here->HICUMcollCIXf2Ptr)         +=  model->HICUMtype*Iciei_Vxf2;
+                *(here->HICUMemitEIXf2Ptr)         += -model->HICUMtype*Iciei_Vxf2;
             }
 
 //          Branch: bpci, Stamp element: Ibpci ( was Ijbcx )
@@ -3112,30 +3112,30 @@ load:
     //          Branch: xf1-ground, Stamp element: Ixf1   f_xf1=+ 
                 rhs_current                          = Ixf1 - Ixf1_Vbici*Vbici - Ixf1_Vbiei*Vbiei -Ixf1_Vxf1*Vxf1 - Ixf1_Vxf2*Vxf2;
                 *(ckt->CKTrhs + here->HICUMxf1Node) += -rhs_current; // rhs_current; // into xf1 node
-                *(here->HICUMxf1BaseBIPtr)          += +Ixf1_Vbiei;
-                *(here->HICUMxf1EmitEIPtr)          += -Ixf1_Vbiei;
-                *(here->HICUMxf1BaseBIPtr)          += +Ixf1_Vbici;
-                *(here->HICUMxf1CollCIPtr)          += -Ixf1_Vbici;
+                *(here->HICUMxf1BaseBIPtr)          += +model->HICUMtype*Ixf1_Vbiei;
+                *(here->HICUMxf1EmitEIPtr)          += -model->HICUMtype*Ixf1_Vbiei;
+                *(here->HICUMxf1BaseBIPtr)          += +model->HICUMtype*Ixf1_Vbici;
+                *(here->HICUMxf1CollCIPtr)          += -model->HICUMtype*Ixf1_Vbici;
                 *(here->HICUMxf1Xf2Ptr)             += +Ixf1_Vxf2;
                 *(here->HICUMxf1Xf1Ptr)             += +Ixf1_Vxf1;
 
     //          Branch: xf2-ground, Stamp element: Ixf2   f_xf2=+  
                 rhs_current                          = Ixf2 - Ixf2_Vbici*Vbici - Ixf2_Vbiei*Vbiei - Ixf2_Vxf1*Vxf1 - Ixf2_Vxf2*Vxf2;
                 *(ckt->CKTrhs + here->HICUMxf2Node) += -rhs_current; // rhs_current; // into xf2 node
-                *(here->HICUMxf2BaseBIPtr)          += +Ixf2_Vbiei;
-                *(here->HICUMxf2EmitEIPtr)          += -Ixf2_Vbiei;
-                *(here->HICUMxf2BaseBIPtr)          += +Ixf2_Vbici;
-                *(here->HICUMxf2CollCIPtr)          += -Ixf2_Vbici;
+                *(here->HICUMxf2BaseBIPtr)          += +model->HICUMtype*Ixf2_Vbiei;
+                *(here->HICUMxf2EmitEIPtr)          += -model->HICUMtype*Ixf2_Vbiei;
+                *(here->HICUMxf2BaseBIPtr)          += +model->HICUMtype*Ixf2_Vbici;
+                *(here->HICUMxf2CollCIPtr)          += -model->HICUMtype*Ixf2_Vbici;
                 *(here->HICUMxf2Xf2Ptr)             += +Ixf2_Vxf2;
                 *(here->HICUMxf2Xf1Ptr)             += +Ixf2_Vxf1;
 
     //          Branch: xf-ground, Stamp element: Ixf   f_xf=+  
                 rhs_current = Ixf - Ixf_Vbici*Vbici - Ixf_Vbiei*Vbiei - Ixf_Vxf*Vxf;
                 *(ckt->CKTrhs + here->HICUMxfNode) += -rhs_current; // rhs_current; // into xf node
-                *(here->HICUMxfBaseBIPtr)          += +Ixf_Vbiei;
-                *(here->HICUMxfEmitEIPtr)          += -Ixf_Vbiei;
-                *(here->HICUMxfBaseBIPtr)          += +Ixf_Vbici;
-                *(here->HICUMxfCollCIPtr)          += -Ixf_Vbici;
+                *(here->HICUMxfBaseBIPtr)          += +model->HICUMtype*Ixf_Vbiei;
+                *(here->HICUMxfEmitEIPtr)          += -model->HICUMtype*Ixf_Vbiei;
+                *(here->HICUMxfBaseBIPtr)          += +model->HICUMtype*Ixf_Vbici;
+                *(here->HICUMxfCollCIPtr)          += -model->HICUMtype*Ixf_Vbici;
                 *(here->HICUMxfXfPtr)              += +Ixf_Vxf;
             }
 
@@ -3151,95 +3151,95 @@ load:
 //              #############################################################
                 
 //              Stamp element: Ibiei  f_Bi = +   f_Ei = -
-                rhs_current = -Ibiei_Vrth*Vrth;
+                rhs_current = -model->HICUMtype*Ibiei_Vrth*Vrth;
                 *(ckt->CKTrhs + here->HICUMbaseBINode) += -rhs_current;
                 *(ckt->CKTrhs + here->HICUMemitEINode) +=  rhs_current;
                 // with respect to Potential Vrth
-                *(here->HICUMbaseBItempPtr)            +=  Ibiei_Vrth;
-                *(here->HICUMemitEItempPtr)            += -Ibiei_Vrth;
+                *(here->HICUMbaseBItempPtr)            +=  model->HICUMtype*Ibiei_Vrth;
+                *(here->HICUMemitEItempPtr)            += -model->HICUMtype*Ibiei_Vrth;
 
 //              Stamp element: Ibpei  f_Bp = +   f_Ei = -
-                rhs_current = -Ibpei_Vrth*Vrth;
+                rhs_current = -model->HICUMtype*Ibpei_Vrth*Vrth;
                 *(ckt->CKTrhs + here->HICUMbaseBPNode) += -rhs_current;
                 *(ckt->CKTrhs + here->HICUMemitEINode) +=  rhs_current;
                 // with respect to Potential Vrth
-                *(here->HICUMbaseBPtempPtr)            +=  Ibpei_Vrth;
-                *(here->HICUMemitEItempPtr)            += -Ibpei_Vrth;
+                *(here->HICUMbaseBPtempPtr)            +=  model->HICUMtype*Ibpei_Vrth;
+                *(here->HICUMemitEItempPtr)            += -model->HICUMtype*Ibpei_Vrth;
 
 //              Stamp element: Ibici  f_Bi = +   f_Ci = -
-                rhs_current = -Ibici_Vrth*Vrth;
+                rhs_current = -model->HICUMtype*Ibici_Vrth*Vrth;
                 *(ckt->CKTrhs + here->HICUMbaseBINode) += -rhs_current;
                 *(ckt->CKTrhs + here->HICUMcollCINode) +=  rhs_current;
                 // with respect to Potential Vrth
-                *(here->HICUMbaseBItempPtr)            +=  Ibici_Vrth;
-                *(here->HICUMcollCItempPtr)            += -Ibici_Vrth;
+                *(here->HICUMbaseBItempPtr)            +=  model->HICUMtype*Ibici_Vrth;
+                *(here->HICUMcollCItempPtr)            += -model->HICUMtype*Ibici_Vrth;
 
 //              Stamp element: Iciei  f_Ci = +   f_Ei = -
-                rhs_current = -Iciei_Vrth*Vrth;
+                rhs_current = -model->HICUMtype*Iciei_Vrth*Vrth;
                 *(ckt->CKTrhs + here->HICUMcollCINode) += -rhs_current;
                 *(ckt->CKTrhs + here->HICUMemitEINode) +=  rhs_current;
                 // with respect to Potential Vrth
-                *(here->HICUMcollCItempPtr)            +=  Iciei_Vrth;
-                *(here->HICUMemitEItempPtr)            += -Iciei_Vrth;
+                *(here->HICUMcollCItempPtr)            +=  model->HICUMtype*Iciei_Vrth;
+                *(here->HICUMemitEItempPtr)            += -model->HICUMtype*Iciei_Vrth;
 
 //              Stamp element: Ibpci  f_Bp = +   f_Ci = -
-                rhs_current = -Ibpci_Vrth*Vrth;
+                rhs_current = -model->HICUMtype*Ibpci_Vrth*Vrth;
                 *(ckt->CKTrhs + here->HICUMbaseBPNode) += -rhs_current;
                 *(ckt->CKTrhs + here->HICUMcollCINode) +=  rhs_current;
                 // with respect to Potential Vrth
-                *(here->HICUMbaseBPtempPtr)            +=  Ibpci_Vrth;
-                *(here->HICUMcollCItempPtr)            += -Ibpci_Vrth;
+                *(here->HICUMbaseBPtempPtr)            +=  model->HICUMtype*Ibpci_Vrth;
+                *(here->HICUMcollCItempPtr)            += -model->HICUMtype*Ibpci_Vrth;
 
 //              Stamp element: Rcx  f_Ci = +   f_C = -
-                rhs_current = -Icic_Vrth*Vrth;
+                rhs_current = -model->HICUMtype*Icic_Vrth*Vrth;
                 *(ckt->CKTrhs + here->HICUMcollCINode) += -rhs_current;
                 *(ckt->CKTrhs + here->HICUMcollNode)   +=  rhs_current;
                 // with respect to Potential Vrth
-                *(here->HICUMcollCItempPtr)            +=  Icic_Vrth;
-                *(here->HICUMcollTempPtr)              += -Icic_Vrth;
+                *(here->HICUMcollCItempPtr)            +=  model->HICUMtype*Icic_Vrth;
+                *(here->HICUMcollTempPtr)              += -model->HICUMtype*Icic_Vrth;
 
 //              Stamp element: Rbx  f_B = +   f_Bp = -
-                rhs_current = -Ibbp_Vrth*Vrth;
+                rhs_current = -model->HICUMtype*Ibbp_Vrth*Vrth;
                 *(ckt->CKTrhs + here->HICUMbaseNode)   += -rhs_current;
                 *(ckt->CKTrhs + here->HICUMbaseBPNode) +=  rhs_current;
                 // with respect to Potential Vrth
-                *(here->HICUMbaseTempPtr)   +=  Ibbp_Vrth;
-                *(here->HICUMbaseBPtempPtr) += -Ibbp_Vrth;
+                *(here->HICUMbaseTempPtr)   +=  model->HICUMtype*Ibbp_Vrth;
+                *(here->HICUMbaseBPtempPtr) += -model->HICUMtype*Ibbp_Vrth;
 
 //              Stamp element: Re   f_Ei = +   f_E = -
-                rhs_current = - Ieie_Vrth*Vrth;
+                rhs_current = -model->HICUMtype*Ieie_Vrth*Vrth;
                 *(ckt->CKTrhs + here->HICUMemitEINode) += -rhs_current;
                 *(ckt->CKTrhs + here->HICUMemitNode)   += +rhs_current;
                 // with respect to Potential Vrth
-                *(here->HICUMemitEItempPtr) += +Ieie_Vrth;
-                *(here->HICUMemitTempPtr)   += -Ieie_Vrth;
+                *(here->HICUMemitEItempPtr) += +model->HICUMtype*Ieie_Vrth;
+                *(here->HICUMemitTempPtr)   += -model->HICUMtype*Ieie_Vrth;
 
                 if (rbi > 0.0) {
 //                  Stamp element: Rbi    f_Bp = +   f_Bi = -
-                    rhs_current = -Ibpbi_Vrth*Vrth;
+                    rhs_current = -model->HICUMtype*Ibpbi_Vrth*Vrth;
                     *(ckt->CKTrhs + here->HICUMbaseBPNode) += -rhs_current;
                     *(ckt->CKTrhs + here->HICUMbaseBINode) +=  rhs_current;
                     // with respect to Potential Vrth
-                    *(here->HICUMbaseBPtempPtr)            +=  Ibpbi_Vrth;
-                    *(here->HICUMbaseBItempPtr)            += -Ibpbi_Vrth;
+                    *(here->HICUMbaseBPtempPtr)            +=  model->HICUMtype*Ibpbi_Vrth;
+                    *(here->HICUMbaseBItempPtr)            += -model->HICUMtype*Ibpbi_Vrth;
                 };
 
 //              Stamp element: Isici   f_Si = +   f_Ci = -
-                rhs_current = -Isici_Vrth*Vrth;
+                rhs_current = -model->HICUMtype*Isici_Vrth*Vrth;
                 *(ckt->CKTrhs + here->HICUMsubsSINode) += -rhs_current;
                 *(ckt->CKTrhs + here->HICUMcollCINode) +=  rhs_current;
                 // with respect to Potential Vrth
-                *(here->HICUMsubsSItempPtr)            +=  Isici_Vrth;
-                *(here->HICUMcollCItempPtr)            += -Isici_Vrth;
+                *(here->HICUMsubsSItempPtr)            +=  model->HICUMtype*Isici_Vrth;
+                *(here->HICUMcollCItempPtr)            += -model->HICUMtype*Isici_Vrth;
 
 //              Branch: bpsi, Stamp element: Its
-                rhs_current = - Ibpsi_Vrth*Vrth;
+                rhs_current = -model->HICUMtype*Ibpsi_Vrth*Vrth;
                 *(ckt->CKTrhs + here->HICUMbaseBPNode) += -rhs_current;
                 *(ckt->CKTrhs + here->HICUMsubsSINode) +=  rhs_current;
                 // f_Bp = +    f_Si = -
                 // with respect to Vrth
-                *(here->HICUMbaseBPtempPtr)          +=  Ibpsi_Vrth;
-                *(here->HICUMsubsSItempPtr)          += -Ibpsi_Vrth;
+                *(here->HICUMbaseBPtempPtr)          +=  model->HICUMtype*Ibpsi_Vrth;
+                *(here->HICUMsubsSItempPtr)          += -model->HICUMtype*Ibpsi_Vrth;
 
                 if (model->HICUMnqs) {
     //              Stamp element: Ixf    f_xf = +   
@@ -3277,35 +3277,35 @@ load:
                 // with respect to Potential Vrth
                 *(here->HICUMtempTempPtr)   += -Ith_Vrth;
                 // with respect to Potential Vbiei
-                *(here->HICUMtempBaseBIPtr) += -Ith_Vbiei;
-                *(here->HICUMtempEmitEIPtr) += +Ith_Vbiei;
+                *(here->HICUMtempBaseBIPtr) += -model->HICUMtype*Ith_Vbiei;
+                *(here->HICUMtempEmitEIPtr) += +model->HICUMtype*Ith_Vbiei;
                 // with respect to Potential Vbici
-                *(here->HICUMtempBaseBIPtr) += -Ith_Vbici;
-                *(here->HICUMtempCollCIPtr) += +Ith_Vbici;
+                *(here->HICUMtempBaseBIPtr) += -model->HICUMtype*Ith_Vbici;
+                *(here->HICUMtempCollCIPtr) += +model->HICUMtype*Ith_Vbici;
                 // with respect to Potential Vciei
-                *(here->HICUMtempCollCIPtr) += -Ith_Vciei;
-                *(here->HICUMtempEmitEIPtr) += +Ith_Vciei;
+                *(here->HICUMtempCollCIPtr) += -model->HICUMtype*Ith_Vciei;
+                *(here->HICUMtempEmitEIPtr) += +model->HICUMtype*Ith_Vciei;
                 // with respect to Potential Vbpei
-                *(here->HICUMtempBaseBPPtr) += -Ith_Vbpei;
-                *(here->HICUMtempEmitEIPtr) += +Ith_Vbpei;
+                *(here->HICUMtempBaseBPPtr) += -model->HICUMtype*Ith_Vbpei;
+                *(here->HICUMtempEmitEIPtr) += +model->HICUMtype*Ith_Vbpei;
                 // with respect to Potential Vbpci
-                *(here->HICUMtempBaseBPPtr) += -Ith_Vbpci;
-                *(here->HICUMtempCollCIPtr) += +Ith_Vbpci;
+                *(here->HICUMtempBaseBPPtr) += -model->HICUMtype*Ith_Vbpci;
+                *(here->HICUMtempCollCIPtr) += +model->HICUMtype*Ith_Vbpci;
                 // with respect to Potential Vsici
-                *(here->HICUMtempSubsSIPtr) += -Ith_Vsici;
-                *(here->HICUMtempCollCIPtr) += +Ith_Vsici;
+                *(here->HICUMtempSubsSIPtr) += -model->HICUMtype*Ith_Vsici;
+                *(here->HICUMtempCollCIPtr) += +model->HICUMtype*Ith_Vsici;
                 // with respect to Potential Vbpbi
-                *(here->HICUMtempBaseBPPtr) += -Ith_Vbpbi;
-                *(here->HICUMtempBaseBIPtr) += +Ith_Vbpbi;
+                *(here->HICUMtempBaseBPPtr) += -model->HICUMtype*Ith_Vbpbi;
+                *(here->HICUMtempBaseBIPtr) += +model->HICUMtype*Ith_Vbpbi;
                 // with respect to Potential Vcic
-                *(here->HICUMtempCollCIPtr) += -Ith_Vcic;
-                *(here->HICUMtempCollPtr)   += +Ith_Vcic;
+                *(here->HICUMtempCollCIPtr) += -model->HICUMtype*Ith_Vcic;
+                *(here->HICUMtempCollPtr)   += +model->HICUMtype*Ith_Vcic;
                 // with respect to Potential Vbbp
-                *(here->HICUMtempBasePtr)   += -Ith_Vbbp;
-                *(here->HICUMtempBaseBPPtr) += +Ith_Vbbp;
+                *(here->HICUMtempBasePtr)   += -model->HICUMtype*Ith_Vbbp;
+                *(here->HICUMtempBaseBPPtr) += +model->HICUMtype*Ith_Vbbp;
                 // with respect to Potential Veie
-                *(here->HICUMtempEmitEIPtr) += -Ith_Veie;
-                *(here->HICUMtempEmitPtr)   += +Ith_Veie;
+                *(here->HICUMtempEmitEIPtr) += -model->HICUMtype*Ith_Veie;
+                *(here->HICUMtempEmitPtr)   += +model->HICUMtype*Ith_Veie;
 
 //              Cth f_T = - (put this separate to Ith to get signs right)
                 rhs_current = Icth - Vrth * Icth_Vrth;
