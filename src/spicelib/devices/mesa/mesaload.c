@@ -319,8 +319,12 @@ MESAload(GENmodel *inModel, CKTcircuit *ckt)
             else if(model->MESAlevel == 4)
               mesa3(model,here,inverse?vgd:vgs,vds,von,&cdrain,&gm,&gds,&capgs,&capgd);
             if(inverse) {
+              /* the current of the exchanged device is -f(v_GD, -v_DS):
+                 its derivatives by v_GS and v_DS */
               cdrain = -cdrain;
               vds = -vds;
+              gds = gds + gm;
+              gm = -gm;
               SWAP(double, capgs, capgd);
             }
             /*
