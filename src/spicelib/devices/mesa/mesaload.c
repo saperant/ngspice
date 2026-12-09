@@ -306,6 +306,7 @@ MESAload(GENmodel *inModel, CKTcircuit *ckt)
                    ckt->CKTgmin*vgd;
             cg = cg+cgd;
             
+            inverse = FALSE;
             if(vds < 0) {
               vds = -vds;
               inverse = TRUE;
