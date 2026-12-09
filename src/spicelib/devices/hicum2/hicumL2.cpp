@@ -1162,6 +1162,7 @@ HICUMload(GENmodel *inModel, CKTcircuit *ckt)
             gqbcpar2 = 0.0;
             gqsu = 0.0;
             Icth = 0.0, Icth_Vrth = 0.0;
+            Vrth = 0.0;
 
             /*
              *   initialization
