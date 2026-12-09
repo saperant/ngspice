@@ -28,6 +28,7 @@ MESAacLoad(GENmodel *inModel, CKTcircuit *ckt)
     double vds;
     double delidgch;
     double delidvds;
+    int inverse;
 
     double m;
 
@@ -43,11 +44,20 @@ MESAacLoad(GENmodel *inModel, CKTcircuit *ckt)
                        (1+tanh((f-here->MESAfl)/here->MESAdelf));
             vds= *(ckt->CKTstate0 + here->MESAvgs) -
                  *(ckt->CKTstate0 + here->MESAvgd);
+            /* for V_DS < 0 the saved values are those of the device with
+               drain and source exchanged, as MESAload evaluates it */
+            inverse = vds < 0;
+            if(inverse)
+              vds = -vds;
             delidgch = here->MESAdelidgch0*(1+lambda*vds);
             delidvds = here->MESAdelidvds0*(1+2*lambda*vds) -
                        here->MESAdelidvds1;
             gm       = (delidgch*here->MESAgm0+here->MESAgm1)*here->MESAgm2;
             gds      = delidvds+here->MESAgds0;
+            if(inverse) {
+              gds = gds + gm;
+              gm = -gm;
+            }
 
             ggspp=*(ckt->CKTstate0 + here->MESAggspp);
             ggdpp=*(ckt->CKTstate0 + here->MESAggdpp);
