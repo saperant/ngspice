@@ -644,6 +644,16 @@ int Size_Not_Found;
                                          + pParam->BSIM3v1pdibl2;
               }
 
+              /* BSIM3v1checkModel raises Pd and Ps to Weff, but only for the
+                 first instance of a size: do it for every instance */
+              if (model->BSIM3v1unitLengthSidewallJctCap > 0.0 ||
+                  model->BSIM3v1unitLengthGateSidewallJctCap > 0.0)
+              {   if (here->BSIM3v1drainPerimeter < here->pParam->BSIM3v1weff)
+                      here->BSIM3v1drainPerimeter = here->pParam->BSIM3v1weff;
+                  if (here->BSIM3v1sourcePerimeter < here->pParam->BSIM3v1weff)
+                      here->BSIM3v1sourcePerimeter = here->pParam->BSIM3v1weff;
+              }
+
               /* process source/drain series resistance */
               here->BSIM3v1drainConductance = model->BSIM3v1sheetResistance
                                               * here->BSIM3v1drainSquares;
