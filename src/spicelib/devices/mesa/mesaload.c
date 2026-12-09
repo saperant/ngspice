@@ -933,6 +933,13 @@ static void mesa3(MESAmodel *model, MESAinstance *here, double vgs,
     *gds = 0.0;
     *capgs = here->MESAcf;
     *capgd = here->MESAcf;
+    here->MESAdelidgch0 = 0.0;
+    here->MESAdelidvds0 = 0.0;
+    here->MESAdelidvds1 = 0.0;
+    here->MESAgm0 = 0.0;
+    here->MESAgm1 = 0.0;
+    here->MESAgm2 = 0.0;
+    here->MESAgds0 = 0.0;
     return;
   }
   c      = pow(nsm/NMAX,GAMMA);
@@ -950,7 +957,8 @@ static void mesa3(MESAmodel *model, MESAinstance *here, double vgs,
   vdse   = vds*pow(1+pow(vds/vsate,MC),-1.0/MC);
   d      = pow(vds/vsate,M0);
   e      = pow(1+d,1.0/M0);
-  delidgch      = vds*(1+LAMBDA*vds)/e;
+  here->MESAdelidgch0 = vds/e;
+  delidgch      = here->MESAdelidgch0*(1+LAMBDA*vds);
   *cdrain       = gch*delidgch;
   cgcm          = 1.0/(1/model->MESAcas*D/model->MESAepsi +
                   1/model->MESAcbs*etavth/CHARGE/here->MESAn0*exp(-vgt/etavth));
@@ -971,8 +979,10 @@ static void mesa3(MESAmodel *model, MESAinstance *here, double vgs,
   a             = a*a;
   *capgd        = here->MESAcf+temp*cgc*(1-a);
   delidvsate    = (*cdrain)*d/vsate/(1+d);
-  delidvds      = gch*(1+2*LAMBDA*vds)/e-(*cdrain)*
-                  pow(vds/vsate,M0-1)/(vsate*(1+d));
+  here->MESAdelidvds0 = gch/e;
+  here->MESAdelidvds1 = (*cdrain)*pow(vds/vsate,M0-1)/(vsate*(1+d));
+  delidvds      = here->MESAdelidvds0*(1+2*LAMBDA*vds) -
+                  here->MESAdelidvds1;
   a             = 1+gchi*rt;
   delgchgchi    = 1.0/(a*a);
   delgchins     = here->MESAgchi0;
@@ -988,8 +998,12 @@ static void mesa3(MESAmodel *model, MESAinstance *here, double vgs,
   p             = delgchgchi*delgchins*delnsnsm*delnsmvgt;
   delvsatevgt   = (delvsateisat*delisatisatm*(delisatmvgte*delvgtevgt +
                   delisatmgchim*here->MESAgchi0*delnsmvgt)+delvsategch*p);
-  g             = delidgch*p + delidvsate*delvsatevgt;
+  here->MESAgm0 = p;
+  here->MESAgm1 = delidvsate*delvsatevgt;
+  here->MESAgm2 = delvgtvgs;
+  g             = delidgch*p + here->MESAgm1;
   *gm           = g*delvgtvgs;
-  *gds          = delidvds + g*sigma;
+  here->MESAgds0 = g*sigma;
+  *gds          = delidvds + here->MESAgds0;
 
 }
