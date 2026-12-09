@@ -79,7 +79,7 @@ HICUMconvTest(GENmodel *inModel, CKTcircuit *ckt)
                    *(ckt->CKTrhsOld+here->HICUMemitEINode));
             Vxf   = *(ckt->CKTrhsOld+here->HICUMxfNode);
  
-            Vrth  = model->HICUMtype*(*(ckt->CKTrhsOld+here->HICUMtempNode));
+            Vrth  = *(ckt->CKTrhsOld+here->HICUMtempNode);
 
             delvrth  = Vrth  - *(ckt->CKTstate0 + here->HICUMvrth);
             delvbiei = Vbiei - *(ckt->CKTstate0 + here->HICUMvbiei);
