@@ -94,8 +94,9 @@ typedef struct sHFETAinstance {
 #define HFETAcqds  HFETAstate+21
 #define HFETAgmg   HFETAstate+22
 #define HFETAgmd   HFETAstate+23
+#define HFETAgms   HFETAstate+24
 
-#define HFETAnumStates 24
+#define HFETAnumStates 25
 
 
 

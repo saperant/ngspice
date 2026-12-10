@@ -79,6 +79,7 @@ int HFETAload(GENmodel *inModel, CKTcircuit *ckt)
     double ggdpp=0;
     double gmg=0;
     double gmd=0;
+    double gms=0;
     
     int inverse=FALSE;
     int icheck;
@@ -170,7 +171,9 @@ int HFETAload(GENmodel *inModel, CKTcircuit *ckt)
                     *(ckt->CKTstate0 + here->HFETAgmg) =
                             *(ckt->CKTstate1 + here->HFETAgmg);
                     *(ckt->CKTstate0 + here->HFETAgmd) =
-                            *(ckt->CKTstate1 + here->HFETAgmd);        
+                            *(ckt->CKTstate1 + here->HFETAgmd);
+                    *(ckt->CKTstate0 + here->HFETAgms) =
+                            *(ckt->CKTstate1 + here->HFETAgms);        
                 } else {
 #endif /* PREDICTOR */
                     /*
@@ -207,7 +210,8 @@ int HFETAload(GENmodel *inModel, CKTcircuit *ckt)
                         *(ckt->CKTstate0 + here->HFETAggd)*delvgd +
                         *(ckt->CKTstate0 + here->HFETAggs)*delvgs +
                         *(ckt->CKTstate0 + here->HFETAggdpp)*delvgdpp +
-                        *(ckt->CKTstate0 + here->HFETAggspp)*delvgspp;
+                        *(ckt->CKTstate0 + here->HFETAggspp)*delvgspp +
+                        *(ckt->CKTstate0 + here->HFETAgms)*delvds;
                 cdhat= *(ckt->CKTstate0 + here->HFETAcd) +
                         *(ckt->CKTstate0 + here->HFETAgm)*delvgs +
                         *(ckt->CKTstate0 + here->HFETAgds)*delvds -
@@ -260,6 +264,7 @@ int HFETAload(GENmodel *inModel, CKTcircuit *ckt)
                     ggspp = *(ckt->CKTstate0 + here->HFETAggspp);
                     gmg   = *(ckt->CKTstate0 + here->HFETAgmg);
                     gmd   = *(ckt->CKTstate0 + here->HFETAgmd);
+                    gms   = *(ckt->CKTstate0 + here->HFETAgms);
                     goto load;
                 }
                 /*
@@ -295,6 +300,7 @@ int HFETAload(GENmodel *inModel, CKTcircuit *ckt)
               ggd += GGRWL*earg*(1-arg);  
             } else
               ggd = 0;
+            gms = 0;
             inverse = FALSE;
             if(vds < 0) {
               vds = -vds;
@@ -313,6 +319,22 @@ int HFETAload(GENmodel *inModel, CKTcircuit *ckt)
               temp = capgs;
               capgs = capgd;
               capgd = temp;
+              if(model->HFETAgatemod != 0) {
+                /* hfeta gave the gate currents of the exchanged device:
+                   its gate-drain current, a function of v_GD and -v_DS,
+                   flows to the source, and its gate-source current, a
+                   function of v_GD, to the drain */
+                double igs = cgd;
+                double gigs = gmg;
+                double gigd = gmd;
+                cgd = cgs;
+                ggd = ggs;
+                gmg = 0;
+                gmd = 0;
+                cgs = igs;
+                ggs = gigs;
+                gms = -(gigs + gigd);
+              }
             }
             /*
              *   compute equivalent drain current source 
@@ -422,7 +444,8 @@ int HFETAload(GENmodel *inModel, CKTcircuit *ckt)
             *(ckt->CKTstate0 + here->HFETAggspp) = ggspp;
             *(ckt->CKTstate0 + here->HFETAggdpp) = ggdpp;
             *(ckt->CKTstate0 + here->HFETAgmg)   = gmg;
-            *(ckt->CKTstate0 + here->HFETAgmd)   = gmd;            
+            *(ckt->CKTstate0 + here->HFETAgmd)   = gmd;
+            *(ckt->CKTstate0 + here->HFETAgms)   = gms;            
 
             /*
              *    load current vector
@@ -432,14 +455,14 @@ load:
             m = here->HFETAm;
 
             ceqgd = model->HFETAtype*(cgd+cgdpp-ggd*vgd-gmg*vgs-gmd*vds-ggdpp*vgdpp);
-            ceqgs = model->HFETAtype*(cgs + cgspp - ggs*vgs - ggspp*vgspp);
+            ceqgs = model->HFETAtype*(cgs + cgspp - ggs*vgs - gms*vds - ggspp*vgspp);
             cdreq = model->HFETAtype*(cd + cgd + cgdpp - gds*vds - gm*vgs);            
             *(ckt->CKTrhs + here->HFETAgatePrimeNode) += m * (-ceqgs-ceqgd);
             ceqgd = model->HFETAtype*(cgd-ggd*vgd-gmg*vgs-gmd*vds);
             *(ckt->CKTrhs + here->HFETAdrainPrimeNode) += m * (-cdreq+ceqgd);
             ceqgd = model->HFETAtype*(cgdpp-ggdpp*vgdpp);
             *(ckt->CKTrhs + here->HFETAdrainPrmPrmNode) += m * ceqgd;
-            ceqgs = model->HFETAtype*(cgs-ggs*vgs);
+            ceqgs = model->HFETAtype*(cgs-ggs*vgs-gms*vds);
             *(ckt->CKTrhs + here->HFETAsourcePrimeNode) += m * (cdreq+ceqgs);
             ceqgs = model->HFETAtype*(cgspp-ggspp*vgspp);
             *(ckt->CKTrhs + here->HFETAsourcePrmPrmNode) += m * ceqgs;
@@ -452,19 +475,19 @@ load:
             *(here->HFETAsourceSourcePtr)             += m * (model->HFETAsourceConduct);
             *(here->HFETAgatePrimeGatePrimePtr)       += m * (ggd+ggs+ggspp+ggdpp+gmg+model->HFETAgateConduct);
             *(here->HFETAdrainPrimeDrainPrimePtr)     += m * (gds+ggd-gmd+model->HFETAdrainConduct+model->HFETAgf);
-            *(here->HFETAsourcePrimeSourcePrimePtr)   += m * (gds+gm+ggs+model->HFETAsourceConduct+model->HFETAgi);
+            *(here->HFETAsourcePrimeSourcePrimePtr)   += m * (gds+gm+ggs+gms+model->HFETAsourceConduct+model->HFETAgi);
             *(here->HFETAsourcePrmPrmSourcePrmPrmPtr) += m * (model->HFETAgi+ggspp);
             *(here->HFETAdrainPrmPrmDrainPrmPrmPtr)   += m * (model->HFETAgf+ggdpp);
             *(here->HFETAdrainDrainPrimePtr)          -= m * (model->HFETAdrainConduct);
             *(here->HFETAdrainPrimeDrainPtr)          -= m * (model->HFETAdrainConduct);
             *(here->HFETAsourceSourcePrimePtr)        -= m * (model->HFETAsourceConduct);
             *(here->HFETAsourcePrimeSourcePtr)        -= m * (model->HFETAsourceConduct);
-            *(here->HFETAgatePrimeDrainPrimePtr)      += m * (-ggd+gmd);
+            *(here->HFETAgatePrimeDrainPrimePtr)      += m * (-ggd+gmd+gms);
             *(here->HFETAdrainPrimeGatePrimePtr)      += m * (gm-ggd-gmg);
-            *(here->HFETAgatePrimeSourcePrimePtr)     -= m * (ggs+gmg+gmd);
+            *(here->HFETAgatePrimeSourcePrimePtr)     -= m * (ggs+gmg+gmd+gms);
             *(here->HFETAsourcePrimeGatePrimePtr)     += m * (-ggs-gm);
             *(here->HFETAdrainPrimeSourcePrimePtr)    += m * (-gds-gm+gmg+gmd);
-            *(here->HFETAsourcePrimeDrainPrimePtr)    -= m * (gds);
+            *(here->HFETAsourcePrimeDrainPrimePtr)    -= m * (gds+gms);
             *(here->HFETAsourcePrimeSourcePrmPrmPtr)  -= m * (model->HFETAgi);            
             *(here->HFETAsourcePrmPrmSourcePrimePtr)  -= m * (model->HFETAgi);
             *(here->HFETAgatePrimeSourcePrmPrmPtr)    -= m * (ggspp);
