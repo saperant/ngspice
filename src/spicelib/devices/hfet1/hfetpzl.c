@@ -27,6 +27,9 @@ HFETApzLoad(GENmodel *inModel, CKTcircuit *ckt, SPcomplex *s)
     double xgd;
     double ggspp;
     double ggdpp;
+    double gmg;
+    double gmd;
+    double gms;
     double f;
 
     double m;
@@ -45,6 +48,9 @@ HFETApzLoad(GENmodel *inModel, CKTcircuit *ckt, SPcomplex *s)
             xgd = *(ckt->CKTstate0 + here->HFETAqgd);
             ggspp = *(ckt->CKTstate0 + here->HFETAggspp);
             ggdpp = *(ckt->CKTstate0 + here->HFETAggdpp);
+            gmg = *(ckt->CKTstate0 + here->HFETAgmg);
+            gmd = *(ckt->CKTstate0 + here->HFETAgmd);
+            gms = *(ckt->CKTstate0 + here->HFETAgms);
             if(model->HFETAkappaGiven && here->HFETAdelf != 0.0) {
               f     = ckt->CKTomega/2/M_PI;
               gds   = gds*(1+0.5*model->HFETAkappa*(1+tanh((f-here->HFETAfgds)/here->HFETAdelf)));
@@ -54,21 +60,21 @@ HFETApzLoad(GENmodel *inModel, CKTcircuit *ckt, SPcomplex *s)
 
             *(here->HFETAdrainDrainPtr)                 += m * (model->HFETAdrainConduct);
             *(here->HFETAsourceSourcePtr)               += m * (model->HFETAsourceConduct);
-            *(here->HFETAgatePrimeGatePrimePtr)         += m * (ggd+ggs+ggspp+ggdpp+model->HFETAgateConduct);
-            *(here->HFETAdrainPrimeDrainPrimePtr)       += m * (gds+ggd+model->HFETAdrainConduct+model->HFETAgf);
-            *(here->HFETAsourcePrimeSourcePrimePtr)     += m * (gds+gm+ggs+model->HFETAsourceConduct+model->HFETAgi);
+            *(here->HFETAgatePrimeGatePrimePtr)         += m * (ggd+ggs+ggspp+ggdpp+gmg+model->HFETAgateConduct);
+            *(here->HFETAdrainPrimeDrainPrimePtr)       += m * (gds+ggd-gmd+model->HFETAdrainConduct+model->HFETAgf);
+            *(here->HFETAsourcePrimeSourcePrimePtr)     += m * (gds+gm+ggs+gms+model->HFETAsourceConduct+model->HFETAgi);
             *(here->HFETAsourcePrmPrmSourcePrmPrmPtr)   += m * (model->HFETAgi+ggspp);
             *(here->HFETAdrainPrmPrmDrainPrmPrmPtr)     += m * (model->HFETAgf+ggdpp);
             *(here->HFETAdrainDrainPrimePtr)            -= m * (model->HFETAdrainConduct);
             *(here->HFETAdrainPrimeDrainPtr)            -= m * (model->HFETAdrainConduct);
             *(here->HFETAsourceSourcePrimePtr)          -= m * (model->HFETAsourceConduct);
             *(here->HFETAsourcePrimeSourcePtr)          -= m * (model->HFETAsourceConduct);
-            *(here->HFETAgatePrimeDrainPrimePtr)        -= m * (ggd);
-            *(here->HFETAdrainPrimeGatePrimePtr)        += m * (gm-ggd);
-            *(here->HFETAgatePrimeSourcePrimePtr)       -= m * (ggs);
+            *(here->HFETAgatePrimeDrainPrimePtr)        += m * (-ggd+gmd+gms);
+            *(here->HFETAdrainPrimeGatePrimePtr)        += m * (gm-ggd-gmg);
+            *(here->HFETAgatePrimeSourcePrimePtr)       -= m * (ggs+gmg+gmd+gms);
             *(here->HFETAsourcePrimeGatePrimePtr)       += m * (-ggs-gm);
-            *(here->HFETAdrainPrimeSourcePrimePtr)      += m * (-gds-gm);
-            *(here->HFETAsourcePrimeDrainPrimePtr)      -= m * (gds);
+            *(here->HFETAdrainPrimeSourcePrimePtr)      += m * (-gds-gm+gmg+gmd);
+            *(here->HFETAsourcePrimeDrainPrimePtr)      -= m * (gds+gms);
             *(here->HFETAsourcePrimeSourcePrmPrmPtr)    -= m * (model->HFETAgi);            
             *(here->HFETAsourcePrmPrmSourcePrimePtr)    -= m * (model->HFETAgi);
             *(here->HFETAgatePrimeSourcePrmPrmPtr)      -= m * (ggspp);
