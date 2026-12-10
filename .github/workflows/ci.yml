@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: ['fixes/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential autoconf automake libtool bison flex libfftw3-dev
+
+      - name: Generate configure
+        run: ./autogen.sh
+
+      - name: Configure and build the shared library
+        run: |
+          mkdir build-shared && cd build-shared
+          ../configure --prefix="$GITHUB_WORKSPACE/inst" \
+            --with-ngshared --enable-xspice --enable-osdi --enable-klu \
+            --disable-debug --without-x --without-readline --disable-openmp
+          make -j"$(nproc)"
+          make install
+
+      - name: Smoke test the shared library
+        run: python3 .github/workflows/smoke_shared.py "$GITHUB_WORKSPACE/inst/lib/libngspice.so"
+
+      - name: Configure and build the program
+        run: |
+          mkdir build-prog && cd build-prog
+          ../configure --enable-xspice --enable-osdi --enable-klu \
+            --disable-debug --without-x --without-readline --disable-openmp
+          make -j"$(nproc)"
+
+      - name: Run the test suite
+        run: cd build-prog && make -j"$(nproc)" check
+
+      - name: Show failed test logs
+        if: failure()
+        run: |
+          find build-prog/tests -name '*.log' ! -name 'test-suite.log' -print0 |
+            xargs -0 -r grep -l -E '^(FAIL|ERROR)' |
+            while read -r f; do echo "=== $f"; cat "$f"; done
