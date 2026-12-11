@@ -746,7 +746,7 @@ cgd_calc:
     temp        = delvsatevgt*delvgtvgs;
     dvdsevgs    = delvdsevmax*CM1*temp;
     dtdvgs      = deltdvdse*dvdsevgs+deltdvkneet*CK1*temp;
-    *gmg        = delcgdvgs+delcgdtd*dtdvgs;
+    *gmg        = delcgdvgs*(1-dvdsevgs)+delcgdtd*dtdvgs;
     temp        = delvsatevgt*sigma;
     dvdsevds    = delvdsevds+delvdsevmax*CM1*temp;
     dtdvds      = deltdvdse*dvdsevds+deltdvkneet*CK1*temp;
